@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kiss Kiss">
+<meta name="theme-color" content="#0b5d3b">
+<title>Torneo Kiss Kiss</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#14231c;--mut:#62746b;--line:#e1e8e4;--pri:#0b5d3b;--pri2:#16a34a;--warn:#b45309;--warnbg:#fef3c7;--okbg:#dcfce7;--ok:#166534;--bad:#b91c1c}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1612;--card:#16221c;--ink:#eaf3ee;--mut:#9ab0a5;--line:#243229;--pri:#22c55e;--pri2:#16a34a;--warnbg:#3a2e0b;--warn:#fbbf24;--okbg:#12361f;--ok:#86efac}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#0b5d3b,#16a34a);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+header h1{margin:0;font-size:22px;letter-spacing:.5px}
+header .sub{font-size:13px;opacity:.9;margin-top:2px}
+main{max-width:860px;margin:0 auto;padding:12px}
+.banner{border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.b-warn{background:var(--warnbg);color:var(--warn)}
+.b-info{background:var(--card);border:1px dashed var(--line);color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+h2{font-size:16px;margin:16px 4px 8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;padding:10px 4px 9px;font-size:12px;color:var(--mut);cursor:pointer}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--pri);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}
+td.l,th.l{text-align:left}
+tr.me td{background:rgba(22,163,74,.12)}
+.pt{font-weight:800;font-size:16px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.week{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 8px}
+.week b{font-size:16px}.week small{color:var(--mut)}
+.m{cursor:pointer}
+.m .top{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:6px}
+.row{display:flex;align-items:center;gap:8px;padding:4px 0}
+.row .who{flex:1;min-width:0}
+.row .who .g{font-size:11px;font-weight:700;text-transform:uppercase}
+.row .who .n{font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.row.w .n{font-weight:700}
+.sc{font-variant-numeric:tabular-nums;font-weight:700;display:flex;gap:6px}
+.sc i{font-style:normal;min-width:16px;text-align:center}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}
+.p-todo{background:var(--line);color:var(--mut)}.p-pend{background:var(--warnbg);color:var(--warn)}.p-ok{background:var(--okbg);color:var(--ok)}
+.mine{border-left:4px solid var(--pri2)}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer;background:var(--pri2);color:#fff;width:100%;margin-top:8px}
+.btn.sec{background:var(--line);color:var(--ink)}.btn.red{background:var(--bad)}
+.seg{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--pri2);color:#fff;border-color:var(--pri2)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:18px}}
+.sheet h3{margin:0 0 4px}
+.sets{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center;margin:10px 0}
+.sets .h{font-size:12px;color:var(--mut);text-align:center}
+.sets input{width:100%;font-size:20px;text-align:center;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.err{color:var(--bad);font-size:14px;margin-top:6px;min-height:18px}
+.mut{color:var(--mut);font-size:13px}
+select{font-size:14px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏆 TORNEO KISS KISS 🎾</h1>
+  <div class="sub" id="who"></div>
+</header>
+<main id="main"></main>
+<nav id="nav">
+  <button data-t="class"><span>🏆</span>Classifica</button>
+  <button data-t="cal"><span>📅</span>Calendario</button>
+  <button data-t="pl"><span>👤</span>Giocatori</button>
+</nav>
+<div id="modal"></div>
+
+<script>
+/* ===== CONFIGURAZIONE (da compilare dopo aver creato il progetto Supabase) ===== */
+const CONFIG = {
+  SUPABASE_URL: "https://qyqbvhpxvqsjzzinwehk.supabase.co",
+  SUPABASE_KEY: "sb_publishable_eDtFmpyoCjwqiqkDac-BMw_TUJijDgc"    // chiave "anon public" / "publishable"
+};
+/* ===== DATI DEL TORNEO (dal file Excel) ===== */
+const DATA = {"players": [{"id": 1, "name": "IPPOLITO Salvatore – Il Comandante Salvone", "grp": "Salvone", "level": 1}, {"id": 2, "name": "MARSEGLIA Giuseppe", "grp": "Salvone", "level": 2}, {"id": 3, "name": "LEGROTTAGLIE Valeriano", "grp": "Salvone", "level": 3}, {"id": 4, "name": "CONVERTINI Piero", "grp": "Salvone", "level": 4}, {"id": 5, "name": "ROMITO Lori", "grp": "Romito", "level": 1}, {"id": 6, "name": "Lino il Barbiere", "grp": "Romito", "level": 2}, {"id": 7, "name": "Zio Giorgino", "grp": "Romito", "level": 3}, {"id": 8, "name": "Albert Albasana", "grp": "Romito", "level": 4}, {"id": 9, "name": "D’AMICO Giuseppe – Il Dott. D’Amico", "grp": "D’Amico", "level": 1}, {"id": 10, "name": "FERRARA Michele", "grp": "D’Amico", "level": 2}, {"id": 11, "name": "BAGORDO Paolo", "grp": "D’Amico", "level": 3}, {"id": 12, "name": "Nico Maggi", "grp": "D’Amico", "level": 4}, {"id": 13, "name": "PUGLIESE Nicola", "grp": "Pugliese", "level": 1}, {"id": 14, "name": "PALMISANO Leo", "grp": "Pugliese", "level": 2}, {"id": 15, "name": "VANNELLA Ale", "grp": "Pugliese", "level": 3}, {"id": 16, "name": "CAVALIERE Vincenzo", "grp": "Pugliese", "level": 4}, {"id": 17, "name": "Gianfry – Il Leopardo delle Nevi", "grp": "Gianfry", "level": 1}, {"id": 18, "name": "FERRARA Ciccio", "grp": "Gianfry", "level": 2}, {"id": 19, "name": "MAGLIONICO Angelo", "grp": "Gianfry", "level": 3}, {"id": 20, "name": "OSTUNI Ciccio", "grp": "Gianfry", "level": 4}, {"id": 21, "name": "GIANNI il Barbiere", "grp": "Gianni", "level": 1}, {"id": 22, "name": "ELIA Lorenzo", "grp": "Gianni", "level": 2}, {"id": 23, "name": "SPECIALE Stefano", "grp": "Gianni", "level": 3}, {"id": 24, "name": "DELL’ACQUA Fabio", "grp": "Gianni", "level": 4}], "groups": ["Salvone", "Romito", "D’Amico", "Pugliese", "Gianfry", "Gianni"], "matches": [{"id": 1, "week": 1, "no": 1, "date": "2027-01-18", "g1": "Salvone", "g2": "Gianni", "p1": [2, 3], "p2": [22, 23], "combo": "2° e 3°"}, {"id": 2, "week": 1, "no": 2, "date": "2027-01-18", "g1": "Romito", "g2": "Gianfry", "p1": [6, 7], "p2": [18, 19], "combo": "2° e 3°"}, {"id": 3, "week": 1, "no": 3, "date": "2027-01-18", "g1": "D’Amico", "g2": "Pugliese", "p1": [10, 11], "p2": [14, 15], "combo": "2° e 3°"}, {"id": 4, "week": 1, "no": 4, "date": "2027-01-18", "g1": "Salvone", "g2": "Gianfry", "p1": [1, 4], "p2": [17, 20], "combo": "1° e 4°"}, {"id": 5, "week": 1, "no": 5, "date": "2027-01-18", "g1": "Gianni", "g2": "Pugliese", "p1": [21, 24], "p2": [13, 16], "combo": "1° e 4°"}, {"id": 6, "week": 1, "no": 6, "date": "2027-01-18", "g1": "Romito", "g2": "D’Amico", "p1": [5, 8], "p2": [9, 12], "combo": "1° e 4°"}, {"id": 7, "week": 2, "no": 1, "date": "2027-01-25", "g1": "Salvone", "g2": "Gianni", "p1": [3, 4], "p2": [23, 24], "combo": "3° e 4°"}, {"id": 8, "week": 2, "no": 2, "date": "2027-01-25", "g1": "Romito", "g2": "Gianfry", "p1": [7, 8], "p2": [19, 20], "combo": "3° e 4°"}, {"id": 9, "week": 2, "no": 3, "date": "2027-01-25", "g1": "D’Amico", "g2": "Pugliese", "p1": [11, 12], "p2": [15, 16], "combo": "3° e 4°"}, {"id": 10, "week": 2, "no": 4, "date": "2027-01-25", "g1": "Salvone", "g2": "Pugliese", "p1": [1, 2], "p2": [13, 14], "combo": "1° e 2°"}, {"id": 11, "week": 2, "no": 5, "date": "2027-01-25", "g1": "Gianfry", "g2": "D’Amico", "p1": [17, 18], "p2": [9, 10], "combo": "1° e 2°"}, {"id": 12, "week": 2, "no": 6, "date": "2027-01-25", "g1": "Gianni", "g2": "Romito", "p1": [21, 22], "p2": [5, 6], "combo": "1° e 2°"}, {"id": 13, "week": 3, "no": 1, "date": "2027-02-01", "g1": "Salvone", "g2": "Gianni", "p1": [1, 4], "p2": [21, 24], "combo": "1° e 4°"}, {"id": 14, "week": 3, "no": 2, "date": "2027-02-01", "g1": "Romito", "g2": "Gianfry", "p1": [5, 8], "p2": [17, 20], "combo": "1° e 4°"}, {"id": 15, "week": 3, "no": 3, "date": "2027-02-01", "g1": "D’Amico", "g2": "Pugliese", "p1": [9, 12], "p2": [13, 16], "combo": "1° e 4°"}, {"id": 16, "week": 3, "no": 4, "date": "2027-02-01", "g1": "Salvone", "g2": "D’Amico", "p1": [2, 3], "p2": [10, 11], "combo": "2° e 3°"}, {"id": 17, "week": 3, "no": 5, "date": "2027-02-01", "g1": "Pugliese", "g2": "Romito", "p1": [14, 15], "p2": [6, 7], "combo": "2° e 3°"}, {"id": 18, "week": 3, "no": 6, "date": "2027-02-01", "g1": "Gianfry", "g2": "Gianni", "p1": [18, 19], "p2": [22, 23], "combo": "2° e 3°"}, {"id": 19, "week": 4, "no": 1, "date": "2027-02-08", "g1": "Salvone", "g2": "Gianni", "p1": [1, 2], "p2": [21, 22], "combo": "1° e 2°"}, {"id": 20, "week": 4, "no": 2, "date": "2027-02-08", "g1": "Romito", "g2": "Gianfry", "p1": [5, 6], "p2": [17, 18], "combo": "1° e 2°"}, {"id": 21, "week": 4, "no": 3, "date": "2027-02-08", "g1": "D’Amico", "g2": "Pugliese", "p1": [9, 10], "p2": [13, 14], "combo": "1° e 2°"}, {"id": 22, "week": 4, "no": 4, "date": "2027-02-08", "g1": "Salvone", "g2": "Romito", "p1": [3, 4], "p2": [7, 8], "combo": "3° e 4°"}, {"id": 23, "week": 4, "no": 5, "date": "2027-02-08", "g1": "D’Amico", "g2": "Gianni", "p1": [11, 12], "p2": [23, 24], "combo": "3° e 4°"}, {"id": 24, "week": 4, "no": 6, "date": "2027-02-08", "g1": "Pugliese", "g2": "Gianfry", "p1": [15, 16], "p2": [19, 20], "combo": "3° e 4°"}, {"id": 25, "week": 5, "no": 1, "date": "2027-02-15", "g1": "Salvone", "g2": "Gianfry", "p1": [1, 2], "p2": [17, 18], "combo": "1° e 2°"}, {"id": 26, "week": 5, "no": 2, "date": "2027-02-15", "g1": "Gianni", "g2": "Pugliese", "p1": [21, 22], "p2": [13, 14], "combo": "1° e 2°"}, {"id": 27, "week": 5, "no": 3, "date": "2027-02-15", "g1": "Romito", "g2": "D’Amico", "p1": [5, 6], "p2": [9, 10], "combo": "1° e 2°"}, {"id": 28, "week": 5, "no": 4, "date": "2027-02-15", "g1": "Salvone", "g2": "Pugliese", "p1": [3, 4], "p2": [15, 16], "combo": "3° e 4°"}, {"id": 29, "week": 5, "no": 5, "date": "2027-02-15", "g1": "Gianfry", "g2": "D’Amico", "p1": [19, 20], "p2": [11, 12], "combo": "3° e 4°"}, {"id": 30, "week": 5, "no": 6, "date": "2027-02-15", "g1": "Gianni", "g2": "Romito", "p1": [23, 24], "p2": [7, 8], "combo": "3° e 4°"}, {"id": 31, "week": 6, "no": 1, "date": "2027-02-22", "g1": "Salvone", "g2": "Gianfry", "p1": [3, 4], "p2": [19, 20], "combo": "3° e 4°"}, {"id": 32, "week": 6, "no": 2, "date": "2027-02-22", "g1": "Gianni", "g2": "Pugliese", "p1": [23, 24], "p2": [15, 16], "combo": "3° e 4°"}, {"id": 33, "week": 6, "no": 3, "date": "2027-02-22", "g1": "Romito", "g2": "D’Amico", "p1": [7, 8], "p2": [11, 12], "combo": "3° e 4°"}, {"id": 34, "week": 6, "no": 4, "date": "2027-02-22", "g1": "Salvone", "g2": "D’Amico", "p1": [1, 2], "p2": [9, 10], "combo": "1° e 2°"}, {"id": 35, "week": 6, "no": 5, "date": "2027-02-22", "g1": "Pugliese", "g2": "Romito", "p1": [13, 14], "p2": [5, 6], "combo": "1° e 2°"}, {"id": 36, "week": 6, "no": 6, "date": "2027-02-22", "g1": "Gianfry", "g2": "Gianni", "p1": [17, 18], "p2": [21, 22], "combo": "1° e 2°"}, {"id": 37, "week": 7, "no": 1, "date": "2027-03-01", "g1": "Salvone", "g2": "Gianfry", "p1": [1, 3], "p2": [17, 19], "combo": "1° e 3°"}, {"id": 38, "week": 7, "no": 2, "date": "2027-03-01", "g1": "Gianni", "g2": "Pugliese", "p1": [21, 23], "p2": [13, 15], "combo": "1° e 3°"}, {"id": 39, "week": 7, "no": 3, "date": "2027-03-01", "g1": "Romito", "g2": "D’Amico", "p1": [5, 7], "p2": [9, 11], "combo": "1° e 3°"}, {"id": 40, "week": 7, "no": 4, "date": "2027-03-01", "g1": "Salvone", "g2": "Romito", "p1": [2, 4], "p2": [6, 8], "combo": "2° e 4°"}, {"id": 41, "week": 7, "no": 5, "date": "2027-03-01", "g1": "D’Amico", "g2": "Gianni", "p1": [10, 12], "p2": [22, 24], "combo": "2° e 4°"}, {"id": 42, "week": 7, "no": 6, "date": "2027-03-01", "g1": "Pugliese", "g2": "Gianfry", "p1": [14, 16], "p2": [18, 20], "combo": "2° e 4°"}, {"id": 43, "week": 8, "no": 1, "date": "2027-03-08", "g1": "Salvone", "g2": "Pugliese", "p1": [1, 3], "p2": [13, 15], "combo": "1° e 3°"}, {"id": 44, "week": 8, "no": 2, "date": "2027-03-08", "g1": "Gianfry", "g2": "D’Amico", "p1": [17, 19], "p2": [9, 11], "combo": "1° e 3°"}, {"id": 45, "week": 8, "no": 3, "date": "2027-03-08", "g1": "Gianni", "g2": "Romito", "p1": [21, 23], "p2": [5, 7], "combo": "1° e 3°"}, {"id": 46, "week": 8, "no": 4, "date": "2027-03-08", "g1": "Salvone", "g2": "D’Amico", "p1": [2, 4], "p2": [10, 12], "combo": "2° e 4°"}, {"id": 47, "week": 8, "no": 5, "date": "2027-03-08", "g1": "Pugliese", "g2": "Romito", "p1": [14, 16], "p2": [6, 8], "combo": "2° e 4°"}, {"id": 48, "week": 8, "no": 6, "date": "2027-03-08", "g1": "Gianfry", "g2": "Gianni", "p1": [18, 20], "p2": [22, 24], "combo": "2° e 4°"}, {"id": 49, "week": 9, "no": 1, "date": "2027-03-15", "g1": "Salvone", "g2": "Pugliese", "p1": [2, 3], "p2": [14, 15], "combo": "2° e 3°"}, {"id": 50, "week": 9, "no": 2, "date": "2027-03-15", "g1": "Gianfry", "g2": "D’Amico", "p1": [18, 19], "p2": [10, 11], "combo": "2° e 3°"}, {"id": 51, "week": 9, "no": 3, "date": "2027-03-15", "g1": "Gianni", "g2": "Romito", "p1": [22, 23], "p2": [6, 7], "combo": "2° e 3°"}, {"id": 52, "week": 9, "no": 4, "date": "2027-03-15", "g1": "Salvone", "g2": "Romito", "p1": [1, 4], "p2": [5, 8], "combo": "1° e 4°"}, {"id": 53, "week": 9, "no": 5, "date": "2027-03-15", "g1": "D’Amico", "g2": "Gianni", "p1": [9, 12], "p2": [21, 24], "combo": "1° e 4°"}, {"id": 54, "week": 9, "no": 6, "date": "2027-03-15", "g1": "Pugliese", "g2": "Gianfry", "p1": [13, 16], "p2": [17, 20], "combo": "1° e 4°"}, {"id": 55, "week": 10, "no": 1, "date": "2027-03-22", "g1": "Salvone", "g2": "D’Amico", "p1": [1, 4], "p2": [9, 12], "combo": "1° e 4°"}, {"id": 56, "week": 10, "no": 2, "date": "2027-03-22", "g1": "Pugliese", "g2": "Romito", "p1": [13, 16], "p2": [5, 8], "combo": "1° e 4°"}, {"id": 57, "week": 10, "no": 3, "date": "2027-03-22", "g1": "Gianfry", "g2": "Gianni", "p1": [17, 20], "p2": [21, 24], "combo": "1° e 4°"}, {"id": 58, "week": 10, "no": 4, "date": "2027-03-22", "g1": "Salvone", "g2": "Romito", "p1": [2, 3], "p2": [6, 7], "combo": "2° e 3°"}, {"id": 59, "week": 10, "no": 5, "date": "2027-03-22", "g1": "D’Amico", "g2": "Gianni", "p1": [10, 11], "p2": [22, 23], "combo": "2° e 3°"}, {"id": 60, "week": 10, "no": 6, "date": "2027-03-22", "g1": "Pugliese", "g2": "Gianfry", "p1": [14, 15], "p2": [18, 19], "combo": "2° e 3°"}, {"id": 61, "week": 11, "no": 1, "date": "2027-03-29", "g1": "Salvone", "g2": "Gianni", "p1": [1, 3], "p2": [21, 23], "combo": "1° e 3°"}, {"id": 62, "week": 11, "no": 2, "date": "2027-03-29", "g1": "Romito", "g2": "Gianfry", "p1": [5, 7], "p2": [17, 19], "combo": "1° e 3°"}, {"id": 63, "week": 11, "no": 3, "date": "2027-03-29", "g1": "D’Amico", "g2": "Pugliese", "p1": [9, 11], "p2": [13, 15], "combo": "1° e 3°"}, {"id": 64, "week": 11, "no": 4, "date": "2027-03-29", "g1": "Salvone", "g2": "Gianfry", "p1": [2, 4], "p2": [18, 20], "combo": "2° e 4°"}, {"id": 65, "week": 11, "no": 5, "date": "2027-03-29", "g1": "Gianni", "g2": "Pugliese", "p1": [22, 24], "p2": [14, 16], "combo": "2° e 4°"}, {"id": 66, "week": 11, "no": 6, "date": "2027-03-29", "g1": "Romito", "g2": "D’Amico", "p1": [6, 8], "p2": [10, 12], "combo": "2° e 4°"}, {"id": 67, "week": 12, "no": 1, "date": "2027-04-05", "g1": "Salvone", "g2": "Gianfry", "p1": [2, 3], "p2": [18, 19], "combo": "2° e 3°"}, {"id": 68, "week": 12, "no": 2, "date": "2027-04-05", "g1": "Gianni", "g2": "Pugliese", "p1": [22, 23], "p2": [14, 15], "combo": "2° e 3°"}, {"id": 69, "week": 12, "no": 3, "date": "2027-04-05", "g1": "Romito", "g2": "D’Amico", "p1": [6, 7], "p2": [10, 11], "combo": "2° e 3°"}, {"id": 70, "week": 12, "no": 4, "date": "2027-04-05", "g1": "Salvone", "g2": "Pugliese", "p1": [1, 4], "p2": [13, 16], "combo": "1° e 4°"}, {"id": 71, "week": 12, "no": 5, "date": "2027-04-05", "g1": "Gianfry", "g2": "D’Amico", "p1": [17, 20], "p2": [9, 12], "combo": "1° e 4°"}, {"id": 72, "week": 12, "no": 6, "date": "2027-04-05", "g1": "Gianni", "g2": "Romito", "p1": [21, 24], "p2": [5, 8], "combo": "1° e 4°"}, {"id": 73, "week": 13, "no": 1, "date": "2027-04-12", "g1": "Salvone", "g2": "Pugliese", "p1": [2, 4], "p2": [14, 16], "combo": "2° e 4°"}, {"id": 74, "week": 13, "no": 2, "date": "2027-04-12", "g1": "Gianfry", "g2": "D’Amico", "p1": [18, 20], "p2": [10, 12], "combo": "2° e 4°"}, {"id": 75, "week": 13, "no": 3, "date": "2027-04-12", "g1": "Gianni", "g2": "Romito", "p1": [22, 24], "p2": [6, 8], "combo": "2° e 4°"}, {"id": 76, "week": 13, "no": 4, "date": "2027-04-12", "g1": "Salvone", "g2": "D’Amico", "p1": [1, 3], "p2": [9, 11], "combo": "1° e 3°"}, {"id": 77, "week": 13, "no": 5, "date": "2027-04-12", "g1": "Pugliese", "g2": "Romito", "p1": [13, 15], "p2": [5, 7], "combo": "1° e 3°"}, {"id": 78, "week": 13, "no": 6, "date": "2027-04-12", "g1": "Gianfry", "g2": "Gianni", "p1": [17, 19], "p2": [21, 23], "combo": "1° e 3°"}, {"id": 79, "week": 14, "no": 1, "date": "2027-04-19", "g1": "Salvone", "g2": "D’Amico", "p1": [3, 4], "p2": [11, 12], "combo": "3° e 4°"}, {"id": 80, "week": 14, "no": 2, "date": "2027-04-19", "g1": "Pugliese", "g2": "Romito", "p1": [15, 16], "p2": [7, 8], "combo": "3° e 4°"}, {"id": 81, "week": 14, "no": 3, "date": "2027-04-19", "g1": "Gianfry", "g2": "Gianni", "p1": [19, 20], "p2": [23, 24], "combo": "3° e 4°"}, {"id": 82, "week": 14, "no": 4, "date": "2027-04-19", "g1": "Salvone", "g2": "Romito", "p1": [1, 2], "p2": [5, 6], "combo": "1° e 2°"}, {"id": 83, "week": 14, "no": 5, "date": "2027-04-19", "g1": "D’Amico", "g2": "Gianni", "p1": [9, 10], "p2": [21, 22], "combo": "1° e 2°"}, {"id": 84, "week": 14, "no": 6, "date": "2027-04-19", "g1": "Pugliese", "g2": "Gianfry", "p1": [13, 14], "p2": [17, 18], "combo": "1° e 2°"}, {"id": 85, "week": 15, "no": 1, "date": "2027-04-26", "g1": "Salvone", "g2": "Gianni", "p1": [2, 4], "p2": [22, 24], "combo": "2° e 4°"}, {"id": 86, "week": 15, "no": 2, "date": "2027-04-26", "g1": "Romito", "g2": "Gianfry", "p1": [6, 8], "p2": [18, 20], "combo": "2° e 4°"}, {"id": 87, "week": 15, "no": 3, "date": "2027-04-26", "g1": "D’Amico", "g2": "Pugliese", "p1": [10, 12], "p2": [14, 16], "combo": "2° e 4°"}, {"id": 88, "week": 15, "no": 4, "date": "2027-04-26", "g1": "Salvone", "g2": "Romito", "p1": [1, 3], "p2": [5, 7], "combo": "1° e 3°"}, {"id": 89, "week": 15, "no": 5, "date": "2027-04-26", "g1": "D’Amico", "g2": "Gianni", "p1": [9, 11], "p2": [21, 23], "combo": "1° e 3°"}, {"id": 90, "week": 15, "no": 6, "date": "2027-04-26", "g1": "Pugliese", "g2": "Gianfry", "p1": [13, 15], "p2": [17, 19], "combo": "1° e 3°"}]};
+
+const REMOTE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PL = Object.fromEntries(DATA.players.map(p => [p.id, p]));
+const COL = ['#0b8457','#d97706','#2563eb','#c026d3','#dc2626','#0891b2'];
+const GCOL = Object.fromEntries(DATA.groups.map((g,i) => [g, COL[i % COL.length]]));
+const short = n => n.split(' – ')[0];
+const S = { tab:'class', results:{}, me:null, token:null, week:null, mine:false, loaded:false, error:'' };
+
+/* ===== Regole di punteggio ===== */
+function setsOf(r){ const s=[[r.s1a,r.s1b],[r.s2a,r.s2b]]; if(r.s3a!=null&&r.s3b!=null) s.push([r.s3a,r.s3b]); return s; }
+function outcome(r){
+  const s=setsOf(r); const w1=s.filter(x=>x[0]>x[1]).length, w2=s.length-w1, three=s.length===3;
+  const win1=w1>w2;
+  return { w1, w2, win1, g1:s.reduce((a,x)=>a+x[0],0), g2:s.reduce((a,x)=>a+x[1],0),
+           pt1: win1?(three?2:3):(three?1:0), pt2: win1?0+(three?1:0):(three?2:3) };
+}
+function checkSets(a1,b1,a2,b2,a3,b3){
+  const v=x=>x!==null&&x!==''&&!isNaN(x);
+  if(![a1,b1,a2,b2].every(v)) return 'Inserisci almeno i primi due set';
+  if([a1,b1,a2,b2].some(x=>x<0||x>99)) return 'Punteggio non valido';
+  if(a1===b1||a2===b2) return 'Un set non può finire in parità';
+  const w1=(a1>b1)+(a2>b2);
+  if(w1===1){ if(!v(a3)||!v(b3)) return 'Set 1-1: inserisci anche il terzo set'; if(a3<0||b3<0||a3>99||b3>99||a3===b3) return 'Terzo set non valido'; }
+  else if(v(a3)||v(b3)) return 'La partita è finita 2-0: il terzo set non serve';
+  return '';
+}
+function blank(id){ return {id,g:0,v:0,s:0,pt:0,sf:0,ss:0,gf:0,gs:0}; }
+function apply(t,pts,sf,ss,gf,gs,win){ t.g++; win?t.v++:t.s++; t.pt+=pts; t.sf+=sf; t.ss+=ss; t.gf+=gf; t.gs+=gs; }
+function compute(){
+  const teams=Object.fromEntries(DATA.groups.map(g=>[g,blank(g)]));
+  const pl=Object.fromEntries(DATA.players.map(p=>[p.id,blank(p.id)]));
+  for(const m of DATA.matches){
+    const r=S.results[m.id]; if(!r||r.status!=='confirmed') continue;
+    const o=outcome(r);
+    apply(teams[m.g1],o.pt1,o.w1,o.w2,o.g1,o.g2,o.win1); apply(teams[m.g2],o.pt2,o.w2,o.w1,o.g2,o.g1,!o.win1);
+    m.p1.forEach(i=>apply(pl[i],o.pt1,o.w1,o.w2,o.g1,o.g2,o.win1));
+    m.p2.forEach(i=>apply(pl[i],o.pt2,o.w2,o.w1,o.g2,o.g1,!o.win1));
+  }
+  const cmp=(a,b,nm)=> b.pt-a.pt || (b.sf-b.ss)-(a.sf-a.ss) || (b.gf-b.gs)-(a.gf-a.gs) || b.v-a.v || nm(a).localeCompare(nm(b));
+  return {
+    teams:Object.values(teams).sort((a,b)=>cmp(a,b,x=>x.id)),
+    players:Object.values(pl).sort((a,b)=>cmp(a,b,x=>PL[x.id].name))
+  };
+}
+
+/* ===== Accesso ai dati: Supabase (REMOTE) oppure locale (modalità prova) ===== */
+async function sb(path,opt={}){
+  const r=await fetch(CONFIG.SUPABASE_URL+'/rest/v1/'+path,{...opt,headers:{apikey:CONFIG.SUPABASE_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_KEY,'Content-Type':'application/json'}});
+  if(!r.ok){ let m=''; try{m=(await r.json()).message}catch(e){} throw new Error(m||('Errore '+r.status)); }
+  return r.status===204?null:r.json();
+}
+const rpc=(fn,body)=>sb('rpc/'+fn,{method:'POST',body:JSON.stringify(body)});
+const LS='kisskiss_demo_results';
+const API={
+  async load(){
+    const rows = REMOTE ? await sb('results?select=*') : JSON.parse(localStorage.getItem(LS)||'[]');
+    S.results=Object.fromEntries(rows.map(r=>[r.match_id,r]));
+  },
+  async whoami(tok){ return REMOTE ? rpc('whoami',{p_token:tok}) : null; },
+  async submit(mid,a1,b1,a2,b2,a3,b3){
+    if(REMOTE) return rpc('submit_result',{p_token:S.token,p_match:mid,a1,b1,a2,b2,a3,b3});
+    const m=DATA.matches.find(x=>x.id===mid), me=S.me;
+    if(me.role==='player'&&!m.p1.includes(me.id)&&!m.p2.includes(me.id)) throw new Error('Puoi inserire solo i risultati delle tue partite');
+    const old=S.results[mid]; if(old&&old.status==='confirmed'&&me.role!=='admin') throw new Error('Risultato già confermato');
+    const e=checkSets(a1,b1,a2,b2,a3,b3); if(e) throw new Error(e);
+    S.results[mid]={match_id:mid,s1a:a1,s1b:b1,s2a:a2,s2b:b2,s3a:a3,s3b:b3,status:me.role==='admin'?'confirmed':'pending',submitted_by:me.id};
+    localStorage.setItem(LS,JSON.stringify(Object.values(S.results)));
+  },
+  async confirm(mid){
+    if(REMOTE) return rpc('confirm_result',{p_token:S.token,p_match:mid});
+    const m=DATA.matches.find(x=>x.id===mid), r=S.results[mid], me=S.me;
+    if(me.role==='player'){ const sub1=m.p1.includes(r.submitted_by); const ok=sub1?m.p2.includes(me.id):m.p1.includes(me.id);
+      if(!ok) throw new Error('Il risultato deve essere confermato da un giocatore della coppia avversaria'); }
+    r.status='confirmed'; localStorage.setItem(LS,JSON.stringify(Object.values(S.results)));
+  },
+  async del(mid){
+    if(REMOTE) return rpc('delete_result',{p_token:S.token,p_match:mid});
+    delete S.results[mid]; localStorage.setItem(LS,JSON.stringify(Object.values(S.results)));
+  }
+};
+
+/* ===== Utilità di visualizzazione ===== */
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+const isMine=m=>S.me&&S.me.role==='player'&&(m.p1.includes(S.me.id)||m.p2.includes(S.me.id));
+function needsMyConfirm(m){
+  const r=S.results[m.id]; if(!r||r.status!=='pending'||!S.me) return false;
+  if(S.me.role==='admin') return true;
+  return m.p1.includes(r.submitted_by) ? m.p2.includes(S.me.id) : m.p1.includes(S.me.id);
+}
+const nowPill=m=>{const r=S.results[m.id]; return !r?'<span class="pill p-todo">Da giocare</span>':r.status==='confirmed'?'<span class="pill p-ok">✅ Ufficiale</span>':'<span class="pill p-pend">⏳ Da confermare</span>';};
+function pairNames(ids){ return ids.map(i=>short(PL[i].name)).join(' + '); }
+
+function matchCard(m){
+  const r=S.results[m.id], o=r?outcome(r):null, sets=r?setsOf(r):[];
+  const row=(g,ids,side)=>{
+    const win=o&&(side===1?o.win1:!o.win1);
+    const sc=sets.map(s=>`<i>${s[side-1]}</i>`).join('');
+    return `<div class="row ${win?'w':''}"><div class="who"><div class="g" style="color:${GCOL[g]}">${esc(g)}</div><div class="n">${esc(pairNames(ids))}</div></div><div class="sc">${sc}</div></div>`;
+  };
+  const act=needsMyConfirm(m)?'<div class="mut" style="margin-top:4px">👉 Tocca per confermare il risultato</div>':(!r&&isMine(m)?'<div class="mut" style="margin-top:4px">👉 Tocca per inserire il risultato</div>':'');
+  return `<div class="card m ${isMine(m)?'mine':''}" data-m="${m.id}"><div class="top"><span>Partita ${m.no} · ${esc(m.combo||'')}</span>${nowPill(m)}</div>${row(m.g1,m.p1,1)}${row(m.g2,m.p2,2)}${act}</div>`;
+}
+
+/* ===== Schermate ===== */
+function pendingBanner(){
+  const n=DATA.matches.filter(needsMyConfirm).length;
+  return n&&S.me.role==='player'?`<div class="banner b-warn">⏳ Hai <b>${n}</b> risultat${n>1?'i':'o'} da confermare. <a href="#" id="goConf">Mostra</a></div>`:'';
+}
+function viewClass(){
+  const c=compute(), played=DATA.matches.filter(m=>S.results[m.id]?.status==='confirmed').length;
+  const medal=['🥇','🥈','🥉'];
+  const mg=S.me&&S.me.role==='player'?PL[S.me.id].grp:null;
+  const rows=c.teams.map((t,i)=>`<tr class="${t.id===mg?'me':''}"><td>${medal[i]||i+1}</td><td class="l"><span class="dot" style="background:${GCOL[t.id]}"></span><b>${esc(t.id)}</b></td><td>${t.g}</td><td>${t.v}</td><td>${t.s}</td><td class="pt">${t.pt}</td><td>${t.sf-t.ss>0?'+':''}${t.sf-t.ss}</td><td>${t.gf-t.gs>0?'+':''}${t.gf-t.gs}</td></tr>`).join('');
+  return `${pendingBanner()}<div class="card"><table><tr><th>#</th><th class="l">Squadra</th><th>G</th><th>V</th><th>S</th><th>Pt</th><th>±Set</th><th>±Game</th></tr>${rows}</table>
+  <div class="mut" style="margin-top:8px">Partite ufficiali: ${played}/${DATA.matches.length}. Ordine: Punti → Differenza set → Differenza game → Vittorie.<br>Vittoria 2-0 = 3 punti · vittoria 2-1 = 2 punti (1 a chi perde).</div></div>`;
+}
+function viewPl(){
+  const c=compute();
+  const rows=c.players.map((t,i)=>{const p=PL[t.id];return `<tr class="${S.me&&S.me.id===t.id?'me':''}"><td>${i+1}</td><td class="l"><span class="dot" style="background:${GCOL[p.grp]}"></span>${esc(short(p.name))}</td><td>${t.g}</td><td>${t.v}</td><td class="pt">${t.pt}</td><td>${t.sf-t.ss>0?'+':''}${t.sf-t.ss}</td><td>${t.gf-t.gs>0?'+':''}${t.gf-t.gs}</td></tr>`}).join('');
+  return `<div class="card"><table><tr><th>#</th><th class="l">Giocatore</th><th>G</th><th>V</th><th>Pt</th><th>±Set</th><th>±Game</th></tr>${rows}</table><div class="mut" style="margin-top:8px">Ogni giocatore riceve i punti della coppia nelle partite che ha giocato.</div></div>`;
+}
+const weeks=()=>[...new Set(DATA.matches.map(m=>m.week))];
+function defaultWeek(){
+  const today=new Date().toISOString().slice(0,10);
+  for(const w of weeks()){
+    const ms=DATA.matches.filter(m=>m.week===w), end=new Date(ms[0].date+'T12:00:00'); end.setDate(end.getDate()+6);
+    if(end.toISOString().slice(0,10)>=today && ms.some(m=>S.results[m.id]?.status!=='confirmed')) return w;
+  }
+  return weeks().slice(-1)[0];
+}
+function viewCal(){
+  if(S.week===null) S.week=defaultWeek();
+  const ws=weeks();
+  const seg=`<div class="seg">${S.me&&S.me.role==='player'?`<button data-mine="1" class="${S.mine?'on':''}">Solo le mie partite</button>`:''}${S.mine?'':`<select id="wsel">${ws.map(w=>`<option value="${w}" ${w===S.week?'selected':''}>Settimana ${w} · ${fmtDate(DATA.matches.find(m=>m.week===w).date)}</option>`).join('')}</select>`}</div>`;
+  if(S.mine){
+    const list=DATA.matches.filter(isMine);
+    return pendingBanner()+seg+list.map(m=>`<div class="mut" style="margin:6px 4px 2px">Settimana ${m.week} · ${fmtDate(m.date)}</div>`+matchCard(m)).join('');
+  }
+  const ms=DATA.matches.filter(m=>m.week===S.week);
+  return pendingBanner()+seg+`<div class="week"><b>Settimana ${S.week}</b><small>${fmtDate(ms[0].date)}</small></div>`+ms.map(matchCard).join('');
+}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));
+  let who='';
+  if(S.me&&S.me.role==='player') who='Ciao '+esc(short(PL[S.me.id].name))+' · squadra '+esc(PL[S.me.id].grp);
+  else if(S.me&&S.me.role==='admin') who='Organizzatore';
+  else who=REMOTE?'Solo consultazione (usa il tuo link personale per inserire i risultati)':'';
+  $('#who').innerHTML=who;
+  let html='';
+  if(!REMOTE){
+    html+=`<div class="banner b-info">🧪 <b>Modalità prova</b>: i dati restano solo su questo dispositivo. Simula un giocatore: <select id="demoSel"><option value="">— nessuno —</option><option value="admin" ${S.me?.role==='admin'?'selected':''}>Organizzatore</option>${DATA.players.map(p=>`<option value="${p.id}" ${S.me?.id===p.id?'selected':''}>${esc(short(p.name))} (${esc(p.grp)})</option>`).join('')}</select></div>`;
+  }
+  if(S.error) html+=`<div class="banner b-warn">${esc(S.error)}</div>`;
+  html+=S.tab==='class'?viewClass():S.tab==='cal'?viewCal():viewPl();
+  $('#main').innerHTML=html;
+}
+
+/* ===== Finestra inserimento / conferma ===== */
+function openMatch(id){
+  const m=DATA.matches.find(x=>x.id===id), r=S.results[id], me=S.me;
+  const canEdit=me&&(me.role==='admin'||isMine(m)) && !(r&&r.status==='confirmed'&&me.role!=='admin');
+  const names=`<b style="color:${GCOL[m.g1]}">${esc(m.g1)}</b> (${esc(pairNames(m.p1))})<br>vs<br><b style="color:${GCOL[m.g2]}">${esc(m.g2)}</b> (${esc(pairNames(m.p2))})`;
+  let body='';
+  const head=`<h3>Partita ${m.no} · Settimana ${m.week}</h3><div class="mut">${fmtDate(m.date)}</div><div style="margin:10px 0;font-size:14px;line-height:1.5">${names}</div>`;
+  if(r&&needsMyConfirm(m)){
+    body=`${head}<div class="card" style="text-align:center"><div class="mut">Risultato inserito</div><div style="font-size:24px;font-weight:800;margin:6px 0">${setsOf(r).map(s=>s[0]+'-'+s[1]).join('  ·  ')}</div><div class="mut">Vince ${esc(outcome(r).win1?m.g1:m.g2)}</div></div>
+    <button class="btn" id="mConf">✅ Confermo il risultato</button><button class="btn sec" id="mEdit">✏️ Non è corretto: modifica</button>`;
+  } else if(canEdit){
+    body=head+form(m,r);
+  } else {
+    body=head+(r?`<div class="card" style="text-align:center"><div style="font-size:24px;font-weight:800">${setsOf(r).map(s=>s[0]+'-'+s[1]).join('  ·  ')}</div><div class="mut" style="margin-top:6px">${r.status==='confirmed'?'✅ Risultato ufficiale':'⏳ In attesa di conferma dagli avversari'}</div></div>`:'<div class="mut">Partita ancora da giocare.</div>')
+      +(!me&&REMOTE?'<div class="mut" style="margin-top:8px">Per inserire risultati apri il tuo link personale.</div>':'');
+  }
+  $('#modal').innerHTML=`<div class="modal" id="mdl"><div class="sheet">${body}<div class="err" id="err"></div><button class="btn sec" id="mClose">Chiudi</button></div></div>`;
+  $('#mClose').onclick=closeModal; $('#mdl').onclick=e=>{if(e.target.id==='mdl')closeModal()};
+  const fail=e=>{$('#err').textContent=e.message||String(e)};
+  const done=async()=>{closeModal();await refresh()};
+  if($('#mConf')) $('#mConf').onclick=async()=>{try{await API.confirm(id);await done()}catch(e){fail(e)}};
+  if($('#mEdit')) $('#mEdit').onclick=()=>{$('#modal').innerHTML='';openMatch2(id)};
+  wireForm(m,r,fail,done);
+}
+function openMatch2(id){ // forza il form di modifica
+  const m=DATA.matches.find(x=>x.id===id), r=S.results[id];
+  const head=`<h3>Modifica risultato</h3><div class="mut">Partita ${m.no} · ${esc(m.g1)} vs ${esc(m.g2)}</div>`;
+  $('#modal').innerHTML=`<div class="modal" id="mdl"><div class="sheet">${head}${form(m,r)}<div class="err" id="err"></div><button class="btn sec" id="mClose">Chiudi</button></div></div>`;
+  $('#mClose').onclick=closeModal;
+  wireForm(m,r,e=>{$('#err').textContent=e.message||String(e)},async()=>{closeModal();await refresh()});
+}
+function form(m,r){
+  const v=(a,b)=>r&&r[a]!=null?r[a]:'';
+  const inp=(id,val)=>`<input id="${id}" type="number" inputmode="numeric" min="0" max="99" value="${val}">`;
+  return `<div class="sets"><div></div><div class="h">${esc(m.g1)}</div><div class="h">${esc(m.g2)}</div>
+  <div>Set 1</div>${inp('a1',v('s1a'))}${inp('b1',v('s1b'))}
+  <div>Set 2</div>${inp('a2',v('s2a'))}${inp('b2',v('s2b'))}
+  <div id="r3a">Set 3</div><div id="r3b">${inp('a3',v('s3a'))}</div><div id="r3c">${inp('b3',v('s3b'))}</div></div>
+  <div class="mut" id="hint">Il terzo set compare solo se i primi due finiscono 1-1.</div>
+  <button class="btn" id="mSave">${S.me&&S.me.role==='admin'?'💾 Salva (ufficiale)':'📨 Invia risultato'}</button>
+  ${S.me&&S.me.role==='admin'&&r?'<button class="btn red" id="mDel">🗑️ Annulla risultato</button>':''}
+  <div class="mut" style="margin-top:6px">${S.me&&S.me.role==='admin'?'':'Dopo l\'invio un giocatore della coppia avversaria dovrà confermare.'}</div>`;
+}
+function wireForm(m,r,fail,done){
+  if(!$('#mSave')) return;
+  const g=id=>{const e=$('#'+id); return e&&e.value!==''?parseInt(e.value,10):null};
+  const upd=()=>{const a1=g('a1'),b1=g('b1'),a2=g('a2'),b2=g('b2');
+    const show=a1!==null&&b1!==null&&a2!==null&&b2!==null&&a1!==b1&&a2!==b2&&((a1>b1)+(a2>b2))===1;
+    ['r3a','r3b','r3c'].forEach(i=>$('#'+i).classList.toggle('hide',!show));
+    if(!show){$('#a3').value='';$('#b3').value='';}};
+  document.querySelectorAll('.sets input').forEach(i=>i.addEventListener('input',upd)); upd();
+  $('#mSave').onclick=async()=>{
+    const a=['a1','b1','a2','b2','a3','b3'].map(g);
+    const e=checkSets(...a); if(e) return fail(new Error(e));
+    try{await API.submit(m.id,...a);await done()}catch(x){fail(x)}
+  };
+  if($('#mDel')) $('#mDel').onclick=async()=>{if(confirm('Annullare il risultato di questa partita?')){try{await API.del(m.id);await done()}catch(x){fail(x)}}};
+}
+function closeModal(){ $('#modal').innerHTML=''; }
+
+/* ===== Eventi e avvio ===== */
+document.addEventListener('click',e=>{
+  const nb=e.target.closest('nav button'); if(nb){S.tab=nb.dataset.t;render();window.scrollTo(0,0);return}
+  const mc=e.target.closest('.m'); if(mc){openMatch(+mc.dataset.m);return}
+  if(e.target.id==='goConf'){e.preventDefault();S.tab='cal';S.mine=true;render();return}
+  const mb=e.target.closest('[data-mine]'); if(mb){S.mine=!S.mine;render();return}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='wsel'){S.week=+e.target.value;render()}
+  if(e.target.id==='demoSel'){const v=e.target.value; S.me=v===''?null:v==='admin'?{role:'admin',id:null}:{role:'player',id:+v}; render()}
+});
+async function refresh(){ try{ await API.load(); S.error=''; }catch(e){ S.error='Connessione non riuscita: '+e.message; } render(); }
+async function init(){
+  const url=new URL(location.href); let tok=url.searchParams.get('k');
+  if(tok){ try{localStorage.setItem('kisskiss_token',tok)}catch(e){} } else { try{tok=localStorage.getItem('kisskiss_token')}catch(e){} }
+  if(REMOTE&&tok){ try{ const w=await API.whoami(tok); if(w){S.me=w;S.token=tok;} }catch(e){} }
+  await refresh();
+  if(REMOTE) setInterval(()=>{ if(!$('#modal').innerHTML) refresh(); },20000);
+}
+init();
+</script>
+</body>
+</html>
